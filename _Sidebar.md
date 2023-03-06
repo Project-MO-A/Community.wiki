@@ -1,4 +1,4 @@
-### [🏠 Home](https://github.com/Juhongseok/Moa/wiki)
+### [🏠 Home](https://github.com/Project-MO-A/Community/wiki)
 <br>
 
 <details>
