@@ -12,7 +12,7 @@
 <details>
 <summary>🖊 규칙</summary>
 
-* [GitHub Repository 관리](https://github.com/Juhongseok/Moa/wiki/Github-Repository-%EA%B4%80%EB%A6%AC)
+* [BE-GitHub Repository 관리](https://github.com/Project-MO-A/Community/wiki/BE-Github-Repository-%EA%B4%80%EB%A6%AC)
 
 </details>
 <br>
