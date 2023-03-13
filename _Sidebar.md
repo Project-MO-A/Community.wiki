@@ -6,6 +6,7 @@
 
 * [2023-03-03](https://github.com/Project-MO-A/Community/wiki/2023-03-03-%ED%9A%8C%EC%9D%98%EB%A1%9D)
 * [2023-03-06](https://github.com/Project-MO-A/Community/wiki/2023-03-06-%ED%9A%8C%EC%9D%98%EB%A1%9D)
+* [2023-03-13](https://github.com/Project-MO-A/Community/wiki/2023-03-13-%ED%9A%8C%EC%9D%98%EB%A1%9D)
 </details>
 
 <br>
