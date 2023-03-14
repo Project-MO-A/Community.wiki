@@ -1,5 +1,5 @@
 # 회원 가입
-### POST /sign-up
+### POST /user/sign-up
 **Request**
 ```json
 Body
