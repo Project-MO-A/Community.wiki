@@ -78,69 +78,102 @@ Body
 ```
 
 # 모집글 등록
-### POST /recruitment/
+### POST /recruitment
 **Request**
 ```json
 Body
 {
-    
+    "title": "title",
+    "content": "content",
+    "memberFields": [
+        {
+            "field": "백엔드",
+            "total": 3
+        },
+        {
+            "field": "프론트엔드",
+            "total": 3
+        }
+    ],
+    "categories": [
+        "프로젝트",
+        "웹",
+        "Java",
+        "MySQL"
+    ]
 }
 ```
 **Response**
 ```json
 201 CREATED
 {
-    
+    2
 }
 ```
 
 # 모집글 수정
-### POST /recruitment/
+### PATCH /recruitment/{recruitmentId}
 **Request**
 ```json
 Body
 {
-    
+    "title": "udate title",
+    "content": "update content",
+    "state": 2,
+    "memberFields": [
+        {
+            "field": "디자이너",
+            "total": 1
+        },
+        {
+            "field": "백엔드",
+            "total": 3
+        },
+        {
+            "field": "프론트엔드",
+            "total": 3
+        }
+    ],
+    "categories": [
+        "프로젝트",
+        "node.js",
+        "MySQL",
+        "AWS"
+    ]
 }
 ```
 **Response**
 ```json
-201 CREATED
+200 OK
 {
-    
-}
-```
-
-# 모집글 삭제
-### POST /recruitment/
-**Request**
-```json
-Body
-{
-    
-}
-```
-**Response**
-```json
-201 CREATED
-{
-    
+    1
 }
 ```
 
 # 모집글 상태 변경
-### POST /recruitment/
+### POST /recruitment/{recruitmentId}?statusCode=
 **Request**
-```json
-Body
-{
-    
-}
+```
+/recruitment/1?statusCode=2
 ```
 **Response**
 ```json
-201 CREATED
+200 OK
 {
-    
+    "COMPLETE"
+}
+```
+
+# 모집글 삭제
+### DELETE /recruitment/{recruitmentId}
+**Request**
+```
+http://localhost:8080/recruitment/2
+```
+**Response**
+```json
+200 OK
+{
+    2
 }
 ```
