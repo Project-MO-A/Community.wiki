@@ -21,7 +21,7 @@ Body
 }
 ```
 # 로그인
-### POST /form-login
+### POST /user/login
 **Request**
 ```json
 Body
