@@ -152,8 +152,17 @@ Body
 
 # 모집글 상태 변경
 ### POST /recruitment/{recruitmentId}?statusCode=
-**Request**
+- **statusCode**: 모집글 상태 
+```java
+enum RecruitStatus {
+    RECRUITING(1, "모집중"),
+    COMPLETE(2, "모집완료"),
+    FINISH(3, "종료");
+}
 ```
+**Request**
+```url
+URL
 /recruitment/1?statusCode=2
 ```
 **Response**
