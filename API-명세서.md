@@ -177,3 +177,144 @@ http://localhost:8080/recruitment/2
     2
 }
 ```
+<br>
+</br>
+
+  
+
+# 🤵 Admin
+## 신청 멤버 조회
+### GET /recruitment/{recruitmentId}/apply/members?statusCode=
+- **recruitmentId** : 모집글 ID
+- **statusCode**: 신청 멤버 상태 (대기중, 거절, 강퇴 ..)
+```java
+enum ApprovalStatus {
+    PENDING(1, "대기중"),
+    APPROVED(2, "승인"),
+    REFUSE(3, "거절"),
+    KICK(4, "강퇴");
+}
+```
+
+**Request**
+- ex) 1번 모집글에서 신청 멤버의 상태가 '대기중'인 멤버 조회
+```url
+URI
+/recruitment/1/apply/members?statusCode=1
+```
+
+**Response**
+```json
+200 OK
+[
+    {
+        "userId": 2,
+        "applyId": 2,
+        "nickname": "nickname2",
+        "recruitField": "백엔드",
+        "status": "대기중"
+    },
+    {
+        "userId": 3,
+        "applyId": 3,
+        "nickname": "nickname3",
+        "recruitField": "프론트엔드",
+        "status": "대기중"
+    }
+]
+```
+<br>
+
+## 신청 멤버 상태 변경 (승인, 거절, 강퇴, [대기중으로 변환 불가])
+### PATCH /recruitment/{recruitmentId}/apply/{applyId}?statusCode=
+- **applyId** : 신청 멤버 ID
+- **statusCode**: 신청 멤버 상태 (대기중, 거절, 강퇴 ..)
+```java
+enum ApprovalStatus {
+    PENDING(1, "대기중"),
+    APPROVED(2, "승인"),
+    REFUSE(3, "거절"),
+    KICK(4, "강퇴");
+}
+```
+
+**Request**
+- ex) 1번 모집글에서 2번 신청 멤버의 상태를 '승인'으로 변경
+```url
+URI
+/recruitment/1/apply/2?statusCode=2
+```
+
+**Response**
+```json
+200 OK
+{
+    APPROVED
+}
+```
+<br>
+
+
+## 승인된 멤버 조회 (참여도, 인기도 데이터 포함)
+### GET /recruitment/{recruitmentId}/approved/members
+
+**Request**
+- ex) 1번 모집글의 승인된 멤버 조회
+```url
+URI
+/recruitment/1/approved/members
+```
+
+**Response**
+```json
+200 OK
+[
+    {
+        "userId": 1,
+        "applyId": 1,
+        "nickname": "nickname",
+        "recruitField": "LEADER",
+        "popularity": 0.0,
+        "totalAttend": 0,
+        "attend": 0
+    },
+    {
+        "userId": 2,
+        "applyId": 2,
+        "nickname": "nickname2",
+        "recruitField": "백엔드",
+        "popularity": 0.0,
+        "totalAttend": 0,
+        "attend": 0
+    }
+]
+```
+- totalAttend: 전체 참여횟수
+- attend: 실제 참여횟수
+<br>
+
+
+## 인기도 평가 (모집장이 팀원들에게)
+### PATCH /recruitment/{recruitmentId}/approved/{applyId}/popularity
+
+**Request**
+- ex) 1번 모집글의 2번 멤버의 인기도 평가
+```url
+URI
+/recruitment/1/approved/2/popularity
+```
+```json
+Body
+{
+    "popularity" : 3.5
+}
+```
+
+**Response**
+```json
+200 OK
+{
+    3.5
+}
+```
+<br>
