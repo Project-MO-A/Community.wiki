@@ -307,10 +307,99 @@ http://localhost:8080/recruitment/2
 ```json
 {
     "title" : "title",
-    "title" : "title",
+    "content" : "content",
+    "meetingTime" : "2023-04-01T12:00:00",
+    "confirmedLocation" : "서울역",
+    "checkVote" : true
+}
+```
+**Response**
+공지글 아이디
+```json
+{
+    "id" : 1
 }
 ```
 
+# 공지글 수정
+### Patch /recruitment/{recruitmentId}/notice/{noticeId}
+- **recruitmentId** : 모집글 ID
+- **noticeId** : 공지글 ID
+
+**Request**
+```json
+{
+    "title" : "title",
+    "content" : "content",
+    "meetingTime" : "2023-04-01T12:00:00",
+    "confirmedLocation" : "서울역",
+    "checkVote" : true
+}
+```
+**Response**
+공지글 아이디
+```json
+{
+    "id" : 1
+}
+```
+
+# 공지글 삭제
+### DELETE /recruitment/{recruitmentId}/notice
+- **recruitmentId** : 모집글 ID
+- **noticeId** : 공지글 ID
+
+**Response**
+공지글 아이디
+```json
+{
+    "id" : 1
+}
+```
+
+# 공지글 전체 조회
+### GET /recruitment/{recruitmentId}/notice
+- **recruitmentId** : 모집글 ID
+
+**Response**
+공지글 아이디
+```json
+{
+    "notices" : {
+        1 : {
+            "title" : "title",
+            "content" : "content",
+            "createdAt" : "23.03.31",
+            "meetingTime" : "23.04.10 12:00:00",
+            "meetingPlace" : "서울역",
+            "members" : {
+                "ATTENDANCE" : [
+                    "member1",
+                    "member2"
+                ],
+                "NONATTENDANCE" : [
+                    "member3"
+                ],
+                "NONE" : []
+            }
+        }
+    }
+}
+```
+
+# 참석 투표
+### DELETE /recruitment/{recruitmentId}/notice/{noticeId}/vote/{attendance}
+- **recruitmentId** : 모집글 ID
+- **noticeId** : 공지글 ID
+- **attendance** : 참석 여부 ("ATTENDANCE", "NONATTENDANCE", "NONE")
+
+**Response**
+참석자 등록 번호
+```json
+{
+    "id" : 1
+}
+```
 
 # 🤵 Admin
 ## 신청 멤버 조회
