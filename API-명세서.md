@@ -1,3 +1,14 @@
+# 참고
+로그인 후 작업들
+**Request**
+```json
+Header
+{
+    "Authorization" : "accessToken"
+    "AuthorizationRefresh" : "refreshToken"
+}
+```  
+
 # 회원 가입
 ### POST /user/sign-up
 **Request**
@@ -20,6 +31,7 @@ Body
     "email" : "userId@email.com"
 }
 ```
+
 # 로그인
 ### POST /user/login
 **Request**
@@ -38,6 +50,104 @@ Header
     "AuthorizationRefresh" : "refreshToken"
 }
 ```  
+
+# 회원 탈퇴
+### DELETE /user/sign-OUT
+**Response**
+```json
+200 OK
+```
+
+# 유저 기본 정보
+### GET /user/info/profile
+**Response**
+```json
+200 OK
+Body
+{
+    "email" : "userId@email.com",
+    "name" : "username",
+    "nickname" : "nickname"
+    "locationLatitude" : 34.545,
+    "locationLongitude" : 34.545234,
+    "popularity" : 2.4,
+    "details" : "details",
+    "interests" : [
+        "백엔드",
+        "자바"
+    ]
+}
+```
+
+# 유저 작성 글
+### GET /user/info/writing
+**Response**
+```json
+200 OK
+Body
+{
+    "writing" : [
+        {
+            "id" : 1,
+            "title" : "title1",
+            "recruitStatus" : "모집중"
+        },
+        {
+            "id" : 2,
+            "title" : "title2",
+            "recruitStatus" : "모집완료",
+        }
+    ]
+}
+```
+
+# 유저 활동 내역
+### GET /user/info/activity
+**Response**
+```json
+200 OK
+Body
+{
+    "approvedProjects" : {
+        "COMPLETE" : [
+            {
+                "title" : "title1",
+                "detailsUri" : "/recruitment/1"
+            }
+        ],
+        "FINISH" : []
+    },
+    "etcProjects" : [
+        {
+            "title" : "title2",
+            "cancelUri" : "/recruitment/cancel/2",
+            "detailsUri" : "/recruitment/2",
+            "status" : "대기중"
+        }
+    ]
+}
+```
+
+# 유저 관심 글
+### GET /user/info/concern
+**Response**
+```json
+200 OK
+Body
+{
+    "writing" : [
+        {
+            "title" : "title1",
+            "redirectUri" : "/recruitment/1"
+        },
+        {
+            "title" : "title2",
+            "redirectUri" : "/recruitment/2"
+        }
+    ]
+}
+```
+
 &nbsp;
 # 모집글 보기
 ### GET /recruitment/{recruitmentId}
@@ -189,7 +299,18 @@ http://localhost:8080/recruitment/2
 <br>
 </br>
 
-  
+# 공지글 작성
+### POST /recruitment/{recruitmentId}/notice
+- **recruitmentId** : 모집글 ID
+
+**Request**
+```json
+{
+    "title" : "title",
+    "title" : "title",
+}
+```
+
 
 # 🤵 Admin
 ## 신청 멤버 조회
