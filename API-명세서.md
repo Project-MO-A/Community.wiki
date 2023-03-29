@@ -445,7 +445,7 @@ URI
 <br>
 
 ## 신청 멤버 상태 변경 (승인, 거절, 강퇴, [대기중으로 변환 불가])
-### PATCH /recruitment/{recruitmentId}/apply/{applyId}?statusCode=
+### POST /recruitment/{recruitmentId}/apply/{applyId}?statusCode=
 - **applyId** : 신청 멤버 ID
 - **statusCode**: 신청 멤버 상태 (대기중, 거절, 강퇴 ..)
 ```java
@@ -514,7 +514,7 @@ URI
 
 
 ## 인기도 평가 (모집장이 팀원들에게)
-### PATCH /recruitment/{recruitmentId}/approved/{applyId}/popularity
+### POST /recruitment/{recruitmentId}/approved/{applyId}/popularity
 
 **Request**
 - ex) 1번 모집글의 2번 멤버의 인기도 평가
@@ -534,6 +534,180 @@ Body
 200 OK
 {
     3.5
+}
+```
+<br>
+
+# ⏰ 시간 조율 관련
+
+## 모든 멤버의 참여 가능 시간 조회
+### GET /recruitment/{recruitmentId}/time/all
+**Request**
+- ex) 1번 모집글의 모든 멤버의 참여 가능 시간 조회
+```url
+URI
+/recruitment/1/time/all
+```
+
+**Response**
+```json
+200 OK
+[
+    {
+        "nickname": "nickname",
+        "possibleTimeData": [
+            {
+                "day": "MONDAY",
+                "startTime": "09:00",
+                "endTime": "14:00"
+            },
+            {
+                "day": "MONDAY",
+                "startTime": "20:00",
+                "endTime": "23:00"
+            },
+            {
+                "day": "FRIDAY",
+                "startTime": "10:30",
+                "endTime": "14:00"
+            },
+            {
+                "day": "SUNDAY",
+                "startTime": "10:30",
+                "endTime": "23:00"
+            }
+        ]
+    },
+    {
+        "nickname": "nickname2",
+        "possibleTimeData": [
+            {
+                "day": "MONDAY",
+                "startTime": "13:00",
+                "endTime": "19:00"
+            },
+            {
+                "day": "SUNDAY",
+                "startTime": "14:00",
+                "endTime": "20:00"
+            }
+        ]
+    },
+    {
+        "nickname": "nickname3",
+        "possibleTimeData": [
+            {
+                "day": "MONDAY",
+                "startTime": "10:00",
+                "endTime": "23:00"
+            },
+            {
+                "day": "SUNDAY",
+                "startTime": "18:00",
+                "endTime": "22:00"
+            }
+        ]
+    }
+]
+```
+<br>
+
+
+## 로그인 사용자의 참여 가능 시간 조회
+### GET /recruitment/{recruitmentId}/time
+**Request**
+- ex) 1번 모집글에서 로그인 사용자의 참여 가능 시간 조회 (개인)
+```url
+URI
+/recruitment/1/time
+```
+
+**Response**
+```json
+200 OK
+{
+    "nickname": null,
+    "possibleTimeData": [
+        {
+            "day": "MONDAY",
+            "startTime": "13:00",
+            "endTime": "19:00"
+        },
+        {
+            "day": "SUNDAY",
+            "startTime": "14:00",
+            "endTime": "20:00"
+        }
+    ]
+}
+```
+<br>
+
+## 시간 조정
+### PUT /recruitment/{recruitmentId}/time
+**Request**
+- ex) 1번 모집글에서 로그인 사용자의 참여 가능 시간 수정
+```url
+URI
+/recruitment/1/time
+```
+
+```json
+Body
+{
+    "possibleTimeDataList": [
+        {
+            "day": "MONDAY",
+            "startTime": "13:00",
+            "endTime": "19:00"
+        },
+        {
+            "day": "TUESDAY",
+            "startTime": "14:00",
+            "endTime": "20:00"
+        },
+        {
+            "day": "FRIDAY",
+            "startTime": "14:00",
+            "endTime": "20:00"
+        },
+        {
+            "day": "SUNDAY",
+            "startTime": "14:00",
+            "endTime": "20:00"
+        }
+    ]
+}
+```
+
+**Response**
+- 변경된 시간 응답 (수정후 개인 참여 가능 시간 조회 url로 redirection)
+```json
+200 OK
+{
+    "nickname": null,
+    "possibleTimeData": [
+        {
+            "day": "MONDAY",
+            "startTime": "13:00",
+            "endTime": "19:00"
+        },
+        {
+            "day": "TUESDAY",
+            "startTime": "14:00",
+            "endTime": "20:00"
+        },
+        {
+            "day": "FRIDAY",
+            "startTime": "14:00",
+            "endTime": "20:00"
+        },
+        {
+            "day": "SUNDAY",
+            "startTime": "14:00",
+            "endTime": "20:00"
+        }
+    ]
 }
 ```
 <br>
