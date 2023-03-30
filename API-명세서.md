@@ -296,6 +296,21 @@ http://localhost:8080/recruitment/2
     2
 }
 ```
+
+# 모집글 참여 신청
+### POST/recruitment/{recruitmentId}/apply
+**Request**
+```
+http://localhost:8080/recruitment/2/apply
+```
+**Response**
+```json
+201 OK
+{
+    "status" : "PENDING"
+}
+```
+
 <br>
 </br>
 
