@@ -459,7 +459,7 @@ URI
 ```
 <br>
 
-## 신청 멤버 상태 변경 (승인, 거절, 강퇴, [대기중으로 변환 불가])
+## 신청 멤버 상태 변경 (승인, 거절, 강퇴, [‘대기중’으로 변환 불가])
 ### POST /recruitment/{recruitmentId}/apply/{applyId}?statusCode=
 - **applyId** : 신청 멤버 ID
 - **statusCode**: 신청 멤버 상태 (대기중, 거절, 강퇴 ..)
