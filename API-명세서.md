@@ -446,7 +446,8 @@ URI
         "applyId": 2,
         "nickname": "nickname2",
         "recruitField": "백엔드",
-        "status": "대기중"
+        "status": "대기중",
+        "redirectUri": "/user/info/profile?userId=2"
     },
     {
         "userId": 3,
