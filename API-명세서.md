@@ -307,7 +307,7 @@ http://localhost:8080/recruitment/2/apply
 ```json
 201 OK
 {
-    "status" : "PENDING"
+    "value" : "PENDING"
 }
 ```
 
@@ -332,7 +332,7 @@ http://localhost:8080/recruitment/2/apply
 공지글 아이디
 ```json
 {
-    "id" : 1
+    "value" : 1
 }
 ```
 
@@ -355,7 +355,7 @@ http://localhost:8080/recruitment/2/apply
 공지글 아이디
 ```json
 {
-    "id" : 1
+    "value" : 1
 }
 ```
 
@@ -368,7 +368,7 @@ http://localhost:8080/recruitment/2/apply
 공지글 아이디
 ```json
 {
-    "id" : 1
+    "value" : 1
 }
 ```
 
@@ -412,7 +412,7 @@ http://localhost:8080/recruitment/2/apply
 참석자 등록 번호
 ```json
 {
-    "id" : 1
+    "value" : 1
 }
 ```
 
