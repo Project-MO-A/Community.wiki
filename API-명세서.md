@@ -454,7 +454,8 @@ URI
         "applyId": 3,
         "nickname": "nickname3",
         "recruitField": "프론트엔드",
-        "status": "대기중"
+        "status": "대기중",
+        "redirectUri": "/user/info/profile?userId=3"
     }
 ]
 ```
