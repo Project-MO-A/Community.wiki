@@ -174,11 +174,13 @@ Body
     ],
     "members": [
         {
+            "recruitMeemberId": 1,
             "recruitField": "백엔드",
             "currentCount": 0,
             "totalCount": 5
         },
         {
+            "recruitMeemberId": 2,
             "recruitField": "프론트엔드",
             "currentCount": 0,
             "totalCount": 5
@@ -223,6 +225,7 @@ Body
 
 # 모집글 수정
 ### PATCH /recruitment/{recruitmentId}
+
 **Request**
 ```json
 Body
@@ -232,6 +235,7 @@ Body
     "state": 2,
     "memberFields": [
         {
+            "recruitMemberId": '' 
             "field": "디자이너",
             "total": 1
         },
@@ -252,6 +256,13 @@ Body
     ]
 }
 ```
+
+**recruitMemberId** 설명
+```
+memberFields의 recruitMemberId는 새롭게 추가되는 신청 분야일 경우 null이나 값을 입력하지 않으시면 되고
+기존 신청 분야를 수정하는 경우는 기존 recruitMemberId를 입력해서 요청해주시면 됩니다.
+```
+
 **Response**
 ```json
 200 OK
