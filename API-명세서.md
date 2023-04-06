@@ -120,7 +120,7 @@ Body
     "etcProjects" : [
         {
             "title" : "title2",
-            "cancelUri" : "/recruitment/cancel/2",
+            "cancelUri" : "/recruitment/2/cancel",
             "detailsUri" : "/recruitment/2",
             "status" : "대기중"
         }
