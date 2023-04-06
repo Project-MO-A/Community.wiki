@@ -109,7 +109,7 @@ Body
 Body
 {
     "approvedProjects" : {
-        "COMPLETE" : [
+        "CONCURRENT" : [
             {
                 "title" : "title1",
                 "detailsUri" : "/recruitment/1"
@@ -120,6 +120,7 @@ Body
     "etcProjects" : [
         {
             "title" : "title2",
+            "field" : "백엔드",
             "cancelUri" : "/recruitment/2/cancel",
             "detailsUri" : "/recruitment/2",
             "status" : "대기중"
@@ -277,7 +278,7 @@ memberFields의 recruitMemberId는 새롭게 추가되는 신청 분야일 경�
 ```java
 enum RecruitStatus {
     RECRUITING(1, "모집중"),
-    COMPLETE(2, "모집완료"),
+    CONCURRENT(2, "진행중"),
     FINISH(3, "종료");
 }
 ```
@@ -290,7 +291,7 @@ URL
 ```json
 200 OK
 {
-    "COMPLETE"
+    "CONCURRENT"
 }
 ```
 
