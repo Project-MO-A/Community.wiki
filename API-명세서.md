@@ -332,10 +332,7 @@ http://localhost:8080/recruitment/2/apply
 **Request**
 ```json
 {
-    "title" : "title",
     "content" : "content",
-    "meetingTime" : "2023-04-01T12:00:00",
-    "confirmedLocation" : "서울역",
     "checkVote" : true
 }
 ```
@@ -355,10 +352,7 @@ http://localhost:8080/recruitment/2/apply
 **Request**
 ```json
 {
-    "title" : "title",
     "content" : "content",
-    "meetingTime" : "2023-04-01T12:00:00",
-    "confirmedLocation" : "서울역",
     "checkVote" : true
 }
 ```
@@ -393,11 +387,8 @@ http://localhost:8080/recruitment/2/apply
 {
     "notices" : {
         1 : {
-            "title" : "title",
             "content" : "content",
             "createdAt" : "23.03.31",
-            "meetingTime" : "23.04.10 12:00:00",
-            "meetingPlace" : "서울역",
             "members" : {
                 "ATTENDANCE" : [
                     "member1",
