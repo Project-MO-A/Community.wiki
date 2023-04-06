@@ -162,7 +162,7 @@ Body
 {
     "title": "title",
     "content": "content",
-    "state": "RECRUITING",
+    "state": 1,
     "postUser": {
         "userId": 1,
         "userName": "name"
