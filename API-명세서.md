@@ -9,6 +9,68 @@ Header
 }
 ```  
 
+# 메인 홈화면
+## 인기 글 (우선 상위 3개로 지정해뒀습니다 변경 원하시면 말씀해주세요)
+### GET /home/recruitment/popular
+**Response**
+```json
+200 OK
+Body
+{
+    "value" : [
+        {
+            "title" : "title1",
+            "author" : "username1",
+            "category" : "프로그래밍",
+            "recruitStatus" : "모집중",
+            "createAt" : "2023-04-01",
+            "profileImage" : "image", // 추후 이미지 기능 추가 후 변경 예정
+            "replyCount" : 5,
+        },
+        {
+            "title" : "title2",
+            "author" : "username2",
+            "category" : "어학",
+            "recruitStatus" : "모집완료",
+            "createAt" : "2023-04-03",
+            "profileImage" : "image", // 추후 이미지 기능 추가 후 변경 예정
+            "replyCount" : 4,
+        }
+    ]
+}
+```
+
+## 추천 글
+### GET /home/recruitment/recommend
+
+**Response**
+```json
+200 OK
+Body
+{
+    "value" : [
+        {
+            "title" : "title1",
+            "author" : "username1",
+            "category" : "프로그래밍",
+            "recruitStatus" : "모집중",
+            "createAt" : "2023-04-01",
+            "profileImage" : "image", // 추후 이미지 기능 추가 후 변경 예정
+            "replyCount" : 5,
+        },
+        {
+            "title" : "title2",
+            "author" : "username2",
+            "category" : "어학",
+            "recruitStatus" : "모집완료",
+            "createAt" : "2023-04-03",
+            "profileImage" : "image", // 추후 이미지 기능 추가 후 변경 예정
+            "replyCount" : 4,
+        }
+    ]
+}
+```
+
 # 회원 가입
 ### POST /user/sign-up
 **Request**
