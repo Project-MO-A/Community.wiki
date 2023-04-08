@@ -25,4 +25,5 @@
 
 * [API 명세서](https://github.com/Project-MO-A/Community/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C)
 * [테이블 설계](https://github.com/Project-MO-A/Community/wiki/%ED%85%8C%EC%9D%B4%EB%B8%94-%EC%84%A4%EA%B3%84)
+* [에러 코드 표](https://github.com/Project-MO-A/Community/wiki/%EC%97%90%EB%9F%AC-%EC%BD%94%EB%93%9C-%ED%91%9C)
 </details>
