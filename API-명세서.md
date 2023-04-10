@@ -19,22 +19,36 @@ Body
 {
     "value" : [
         {
+            "id" : "1",
             "title" : "title1",
             "author" : "username1",
-            "category" : "프로그래밍",
+            "createDate" : "2023-04-01",
             "recruitStatus" : "모집중",
-            "createAt" : "2023-04-01",
+            "category" : "프로그래밍",
+            "tags" : [
+                "tag1",
+                "tag2"
+            ],
+            "totalCount" : 10,
+            "approvedCount" : 5,
             "profileImage" : "image", // 추후 이미지 기능 추가 후 변경 예정
-            "replyCount" : 5,
+            "replyCount" : 5
         },
         {
+            "id" : "2",
             "title" : "title2",
-            "author" : "username2",
-            "category" : "어학",
-            "recruitStatus" : "모집완료",
-            "createAt" : "2023-04-03",
+            "author" : "username1",
+            "createDate" : "2023-04-04",
+            "recruitStatus" : "모집중",
+            "category" : "프로그래밍",
+            "tags" : [
+                "tag1",
+                "tag2"
+            ],
+            "totalCount" : 10,
+            "approvedCount" : 5,
             "profileImage" : "image", // 추후 이미지 기능 추가 후 변경 예정
-            "replyCount" : 4,
+            "replyCount" : 5
         }
     ]
 }
@@ -50,22 +64,36 @@ Body
 {
     "value" : [
         {
+            "id" : "1",
             "title" : "title1",
             "author" : "username1",
-            "category" : "프로그래밍",
+            "createDate" : "2023-04-01",
             "recruitStatus" : "모집중",
-            "createAt" : "2023-04-01",
+            "category" : "프로그래밍",
+            "tags" : [
+                "tag1",
+                "tag2"
+            ],
+            "totalCount" : 10,
+            "approvedCount" : 5,
             "profileImage" : "image", // 추후 이미지 기능 추가 후 변경 예정
-            "replyCount" : 5,
+            "replyCount" : 5
         },
         {
+            "id" : "2",
             "title" : "title2",
-            "author" : "username2",
-            "category" : "어학",
-            "recruitStatus" : "모집완료",
-            "createAt" : "2023-04-03",
+            "author" : "username1",
+            "createDate" : "2023-04-04",
+            "recruitStatus" : "모집중",
+            "category" : "프로그래밍",
+            "tags" : [
+                "tag1",
+                "tag2"
+            ],
+            "totalCount" : 10,
+            "approvedCount" : 5,
             "profileImage" : "image", // 추후 이미지 기능 추가 후 변경 예정
-            "replyCount" : 4,
+            "replyCount" : 5
         }
     ]
 }
@@ -148,16 +176,38 @@ Body
 200 OK
 Body
 {
-    "writing" : [
+    "value" : [
         {
-            "id" : 1,
+            "id" : "1",
             "title" : "title1",
-            "recruitStatus" : "모집중"
+            "author" : "username1",
+            "createDate" : "2023-04-01",
+            "recruitStatus" : "모집중",
+            "category" : "프로그래밍",
+            "tags" : [
+                "tag1",
+                "tag2"
+            ],
+            "totalCount" : 10,
+            "approvedCount" : 5,
+            "profileImage" : "image", // 추후 이미지 기능 추가 후 변경 예정
+            "replyCount" : 5
         },
         {
-            "id" : 2,
+            "id" : "2",
             "title" : "title2",
-            "recruitStatus" : "모집완료",
+            "author" : "username1",
+            "createDate" : "2023-04-04",
+            "recruitStatus" : "모집중",
+            "category" : "프로그래밍",
+            "tags" : [
+                "tag1",
+                "tag2"
+            ],
+            "totalCount" : 10,
+            "approvedCount" : 5,
+            "profileImage" : "image", // 추후 이미지 기능 추가 후 변경 예정
+            "replyCount" : 5
         }
     ]
 }
@@ -195,12 +245,38 @@ Body
 200 OK
 Body
 {
-    "writing" : [
+    "value" : [
         {
-            "title" : "title1"
+            "id" : "1",
+            "title" : "title1",
+            "author" : "username1",
+            "createDate" : "2023-04-01",
+            "recruitStatus" : "모집중",
+            "category" : "프로그래밍",
+            "tags" : [
+                "tag1",
+                "tag2"
+            ],
+            "totalCount" : 10,
+            "approvedCount" : 5,
+            "profileImage" : "image", // 추후 이미지 기능 추가 후 변경 예정
+            "replyCount" : 5
         },
         {
-            "title" : "title2"
+            "id" : "2",
+            "title" : "title2",
+            "author" : "username1",
+            "createDate" : "2023-04-04",
+            "recruitStatus" : "모집중",
+            "category" : "프로그래밍",
+            "tags" : [
+                "tag1",
+                "tag2"
+            ],
+            "totalCount" : 10,
+            "approvedCount" : 5,
+            "profileImage" : "image", // 추후 이미지 기능 추가 후 변경 예정
+            "replyCount" : 5
         }
     ]
 }
