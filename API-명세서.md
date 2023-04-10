@@ -173,8 +173,7 @@ Body
     "approvedProjects" : {
         "CONCURRENT" : [
             {
-                "title" : "title1",
-                "detailsUri" : "/recruitment/1"
+                "title" : "title1"
             }
         ],
         "FINISH" : []
@@ -182,9 +181,7 @@ Body
     "etcProjects" : [
         {
             "title" : "title2",
-            "field" : "백엔드",
-            "cancelUri" : "/recruitment/2/cancel",
-            "detailsUri" : "/recruitment/2",
+            "field" : "백엔드"
             "status" : "대기중"
         }
     ]
@@ -200,12 +197,10 @@ Body
 {
     "writing" : [
         {
-            "title" : "title1",
-            "redirectUri" : "/recruitment/1"
+            "title" : "title1"
         },
         {
-            "title" : "title2",
-            "redirectUri" : "/recruitment/2"
+            "title" : "title2"
         }
     ]
 }
@@ -511,16 +506,14 @@ URI
         "applyId": 2,
         "nickname": "nickname2",
         "recruitField": "백엔드",
-        "status": "대기중",
-        "redirectUri": "/user/info/profile?userId=2"
+        "status": "대기중"
     },
     {
         "userId": 3,
         "applyId": 3,
         "nickname": "nickname3",
         "recruitField": "프론트엔드",
-        "status": "대기중",
-        "redirectUri": "/user/info/profile?userId=3"
+        "status": "대기중"
     }
 ]
 ```
