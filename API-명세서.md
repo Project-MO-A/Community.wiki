@@ -391,7 +391,7 @@ http://localhost:8080/recruitment/2/cancel
 ```
 **Response**
 ```json
-201 OK
+200 OK
 {
     "value" : 1
 }
