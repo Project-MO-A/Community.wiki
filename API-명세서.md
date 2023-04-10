@@ -383,6 +383,23 @@ http://localhost:8080/recruitment/2/apply
 <br>
 </br>
 
+# 모집글 취소 신청
+### POST/recruitment/{recruitmentId}/cancel
+**Request**
+```
+http://localhost:8080/recruitment/2/cancel
+```
+**Response**
+```json
+201 OK
+{
+    "value" : 1
+}
+```
+
+<br>
+</br>
+
 # 공지글 작성
 ### POST /recruitment/{recruitmentId}/notice
 - **recruitmentId** : 모집글 ID
