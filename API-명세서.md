@@ -293,33 +293,89 @@ http://localhost:8080/recruitment/1
 ```json
 Body
 {
-    "title": "title",
-    "content": "content",
-    "state": 1,
-    "postUser": {
-        "userId": 1,
-        "userName": "name"
-    },
-    "categories": [
-        "프로젝트",
-        "웹",
-        "Java",
-        "MySQL"
-    ],
-    "members": [
-        {
-            "recruitMeemberId": 1,
-            "recruitField": "백엔드",
-            "currentCount": 0,
-            "totalCount": 5
+    "recruitInfo": {
+        "title": "project 모집",
+        "content": "project 인원 모집합니다",
+        "state": 1,
+        "category": "프로그래밍",
+        "postUser": {
+            "userId": 1,
+            "userName": "name"
         },
-        {
-            "recruitMeemberId": 2,
-            "recruitField": "프론트엔드",
-            "currentCount": 0,
-            "totalCount": 5
+        "tags": [
+            "프론트",
+            "자바스크립트"
+        ],
+        "members": [
+            {
+                "recruitMemberId": 1,
+                "recruitField": "backend",
+                "currentCount": 0,
+                "totalCount": 2
+            },
+            {
+                "recruitMemberId": 2,
+                "recruitField": "frontend",
+                "currentCount": 0,
+                "totalCount": 2
+            },
+            {
+                "recruitMemberId": 3,
+                "recruitField": "LEADER",
+                "currentCount": 1,
+                "totalCount": 1
+            }
+        ]
+    },
+    "repliesInfo": {
+        "info": {
+            "1": {
+                "id": 1,
+                "author": "nickname",
+                "content": "안녕하세요",
+                "createDate": "2023-04-11 16:07:17 PM",
+                "subReplies": {
+                    "2": {
+                        "id": 2,
+                        "author": "nickname",
+                        "content": "안녕하세요",
+                        "createDate": "2023-04-11 16:07:19 PM",
+                        "subReplies": {}
+                    },
+                    "3": {
+                        "id": 2,
+                        "author": "nickname",
+                        "content": "안녕하세요",
+                        "createDate": "2023-04-11 16:07:19 PM",
+                        "subReplies": {
+                            "6": {
+                                "id": 6,
+                                "author": "nickname",
+                                "content": "안녕하세요",
+                                "createDate": "2023-04-11 16:07:19 PM",
+                                "subReplies": {}
+                            }
+                        }
+                    }
+                }
+            },
+            "4": {
+                "id": 4,
+                "author": "nickname",
+                "content": "안녕하세요",
+                "createDate": "2023-04-11 16:07:23 PM",
+                "subReplies": {
+                    "5": {
+                        "id": 5,
+                        "author": "nickname",
+                        "content": "안녕하세요",
+                        "createDate": "2023-04-11 16:07:25 PM",
+                        "subReplies": {}
+                    }
+                }
+            }
         }
-    ]
+    }
 }
 ```
 
@@ -475,6 +531,23 @@ http://localhost:8080/recruitment/2/cancel
 
 <br>
 </br>
+# 모집글 댓글 작성
+### POST /recruitment/{recruitmentId}/reply?content=&parent
+
+**Request Params**
+- content : 댓글 내용 (mandatory)
+- parent : 상위 댓글 아이디(optional)
+
+Ex)
+> /recruitment/1/reply?content=안녕하세요
+> /recruitment/1/reply?content=안녕하세요&parent=1
+
+**Response**
+```json
+{
+    "value" : 1
+}
+```
 
 # 공지글 작성
 ### POST /recruitment/{recruitmentId}/notice
