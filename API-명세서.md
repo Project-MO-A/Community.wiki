@@ -397,7 +397,8 @@ Body
             "total": 3
         }
     ],
-    "categories": [
+    "categoryName": "프로그래밍"
+    "tags": [
         "프로젝트",
         "웹",
         "Java",
