@@ -284,6 +284,17 @@ Body
 
 &nbsp;
 # 모집글 보기
+```java
+enum Category {
+    LANGUAGE("어학"),
+    PROGRAMMING("프로그래밍"),
+    EMPLOYMENT("취업"),
+    HOBBY("취미"),
+    CERTIFICATE("자격증"),
+    EXAMINATION("고시"),
+    INTERVIEW("면접");
+}
+```
 ### GET /recruitment/{recruitmentId}
 **Request**
 ```
@@ -397,7 +408,7 @@ Body
             "total": 3
         }
     ],
-    "categoryName": "프로그래밍"
+    "categoryName": "PROGRAMMING"
     "tags": [
         "프로젝트",
         "웹",
