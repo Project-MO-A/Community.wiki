@@ -142,7 +142,7 @@ Header
 ```  
 
 # 회원 탈퇴
-### DELETE /user/sign-OUT
+### DELETE /user/withdraw
 **Response**
 ```json
 200 OK
