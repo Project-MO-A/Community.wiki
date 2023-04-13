@@ -192,15 +192,17 @@ http://localhost:8080/recruitment/search/slice?page=2&size=2&sort=createdDate,de
 }
 ```
 
-## 인기 글 (우선 상위 3개로 지정해뒀습니다 변경 원하시면 말씀해주세요)
+## 인기 글 (10개 목록)
 ### GET /home/recruitment/popular
+**Request**
+/home/recruitment/popular?page=1&size=2
 **Response**
 ```json
 200 OK
 Body
 {
-    "value" : [
-        {
+    "content": [
+    {
             "id" : "1",
             "title" : "title1",
             "author" : "username1",
@@ -215,24 +217,20 @@ Body
             "approvedCount" : 5,
             "profileImage" : "image", // 추후 이미지 기능 추가 후 변경 예정
             "replyCount" : 5
-        },
-        {
-            "id" : "2",
-            "title" : "title2",
-            "author" : "username1",
-            "createDate" : "2023-04-04",
-            "recruitStatus" : "모집중",
-            "category" : "프로그래밍",
-            "tags" : [
-                "tag1",
-                "tag2"
-            ],
-            "totalCount" : 10,
-            "approvedCount" : 5,
-            "profileImage" : "image", // 추후 이미지 기능 추가 후 변경 예정
-            "replyCount" : 5
         }
-    ]
+    ],
+    "pageResponse": {
+        "first": true,
+        "last": true,
+        "currentPage": 0,
+        "size": 12,
+        "sort": {
+            "empty": true,
+            "sorted": false,
+            "unsorted": true
+        },
+        "hasNext": false
+    }
 }
 ```
 
