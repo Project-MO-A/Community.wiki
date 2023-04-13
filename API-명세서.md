@@ -127,7 +127,8 @@ http://localhost:8080/recruitment/search/page?page=1&size=2&sort=createdDate,des
 }
 ```
 
-## 검색 조건에 맞는 여러개의 글 검색 (페이지 번호 X, 무한 스크롤에 사용하시면 됩니다 (last 가 false일 경우 다음 page 조회 가능))
+## 검색 조건에 맞는 여러개의 글 검색 (페이지 번호 X)
+- 무한 스크롤에 사용하시면 됩니다 (last 가 false일 경우 다음 page 조회 가능)
 ### GET /recruitment/search/slice
 **Request**
 ```
