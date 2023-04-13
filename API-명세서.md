@@ -10,6 +10,187 @@ Header
 ```  
 
 # 메인 홈화면
+
+**📌검색 파라미터**
+```java
+page: 조회할 페이지 번호 (1부터 시작)   [ex) page=1]
+size: 한 번에 불러올 데이터 개수        [ex) size=5]
+sort: 정렬 조건 (생략시 최신순 정렬)    [ex) sort=createdDate,desc]
+
+// 검색 조건
+category: 카테고리 (정확히 일치)   [ex) category=어학]
+title: 제목        (글자 포함)    [ex) title=스터디 모집]
+tag: 태그          (글자 포함)    [ex) tag=백엔드]
+stateCode: 모집글 상태 코드       [ex) stateCode=1]
+daysAgo: N일전에 작성된 글        [ex) daysAgo=3]
+
+// 정렬 조건
+createdDate: 글 생성일
+modifiedDate: 글 수정일 
+
+desc: 내림차순
+asc: 오름차순
+```
+
+## 검색 조건에 맞는 하나의 글 검색
+### GET /recruitment/search/one
+**Request**
+```
+http://localhost:8080/recruitment/search/one?stateCode=1&title=토이프로젝트 프로젝트 모집 인원 구합니다&category=취미
+```
+**Response**
+```json
+201 OK
+{
+  "id": 21,
+  "title": "토이프로젝트 프로젝트 모집 인원 구합니다!!!!",
+  "author": "kai",
+  "createdDate": "2023-04-13 21:29:24 PM",
+  "recruitStatus": "모집중",
+  "category": "취미",
+  "tags": [
+    "독서",
+    "교양",
+    "힐링",
+    "자기개발"
+  ],
+  "totalCount": 7,
+  "approvedCount": 0,
+  "profileImage": null,
+  "replyCount": 0
+}
+```
+
+## 검색 조건에 맞는 여러개의 글 검색 (페이지 번호 포함)
+### GET /recruitment/search/page
+**Request**
+```
+http://localhost:8080/recruitment/search/page?page=1&size=2&sort=createdDate,desc&title=프로젝트&category=프로그래밍
+
+검색되는 전체 모집글 개수 - 10
+```
+**Response**
+```json
+201 OK
+{
+  "content": [
+    {
+      "id": 10,
+      "title": "프로젝트 인원 모집 10",
+      "author": "kai",
+      "createdDate": "2023-04-13 21:38:49 PM",
+      "recruitStatus": "진행중",
+      "category": "프로그래밍",
+      "tags": [
+        "백엔드",
+        "DevOps",
+        "Infra",
+        "Java",
+        "CI/CD"
+      ],
+      "totalCount": 9,
+      "approvedCount": 0,
+      "profileImage": null,
+      "replyCount": 0
+    },
+    {
+      "id": 9,
+      "title": "프로젝트 인원 모집 9",
+      "author": "kai",
+      "createdDate": "2023-04-13 21:38:49 PM",
+      "recruitStatus": "모집중",
+      "category": "프로그래밍",
+      "tags": [
+        "백엔드",
+        "DevOps",
+        "Infra",
+        "Java",
+        "CI/CD"
+      ],
+      "totalCount": 9,
+      "approvedCount": 0,
+      "profileImage": null,
+      "replyCount": 0
+    }
+  ],
+  "sort": {
+    "sorted": true,
+    "direction": "DESC",
+    "orderProperty": "createdDate"
+  },
+  "currentPage": 1,
+  "size": 2,
+  "first": true,
+  "last": false,
+  "totalElement": 10,
+  "totalPage": 5
+}
+```
+
+## 검색 조건에 맞는 여러개의 글 검색 (페이지 번호 X, 무한 스크롤에 사용하시면 됩니다 (last 가 false일 경우 다음 page 조회 가능))
+### GET /recruitment/search/slice
+**Request**
+```
+http://localhost:8080/recruitment/search/slice?page=2&size=2&sort=createdDate,desc&title=프로젝트&category=프로그래밍
+
+검색되는 전체 모집글 개수 - 10
+```
+**Response**
+```json
+201 OK
+{
+  "content": [
+    {
+      "id": 8,
+      "title": "프로젝트 인원 모집 8",
+      "author": "kai",
+      "createdDate": "2023-04-13 21:47:06 PM",
+      "recruitStatus": "모집중",
+      "category": "프로그래밍",
+      "tags": [
+        "백엔드",
+        "DevOps",
+        "Infra",
+        "Java",
+        "CI/CD"
+      ],
+      "totalCount": 9,
+      "approvedCount": 0,
+      "profileImage": null,
+      "replyCount": 0
+    },
+    {
+      "id": 7,
+      "title": "프로젝트 인원 모집 7",
+      "author": "kai",
+      "createdDate": "2023-04-13 21:47:06 PM",
+      "recruitStatus": "진행중",
+      "category": "프로그래밍",
+      "tags": [
+        "백엔드",
+        "DevOps",
+        "Infra",
+        "Java",
+        "CI/CD"
+      ],
+      "totalCount": 9,
+      "approvedCount": 0,
+      "profileImage": null,
+      "replyCount": 0
+    }
+  ],
+  "sort": {
+    "sorted": true,
+    "direction": "DESC",
+    "orderProperty": "createdDate"
+  },
+  "currentPage": 2,
+  "size": 2,
+  "first": false,
+  "last": false
+}
+```
+
 ## 인기 글 (우선 상위 3개로 지정해뒀습니다 변경 원하시면 말씀해주세요)
 ### GET /home/recruitment/popular
 **Response**
@@ -292,7 +473,10 @@ enum Category {
     HOBBY("취미"),
     CERTIFICATE("자격증"),
     EXAMINATION("고시"),
-    INTERVIEW("면접");
+    INTERVIEW("면접"),
+    AUTONOMY("자율"),
+    ETC("기타")
+    ;
 }
 ```
 ### GET /recruitment/{recruitmentId}
