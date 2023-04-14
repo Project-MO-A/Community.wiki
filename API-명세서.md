@@ -329,7 +329,9 @@ Header
 ```
 
 # 유저 기본 정보
-### GET /user/info/profile
+### GET /user/info/profile?userId=
+**Request Param**
+userId - type : Long, optional
 **Response**
 ```json
 200 OK
@@ -340,7 +342,10 @@ Body
     "nickname" : "nickname"
     "locationLatitude" : 34.545,
     "locationLongitude" : 34.545234,
-    "popularity" : 2.4,
+    "popularity" : {
+        "rate" : 2.3,
+        "count" : 3
+    },
     "details" : "details",
     "interests" : [
         "백엔드",
