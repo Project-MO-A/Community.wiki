@@ -726,6 +726,7 @@ http://localhost:8080/recruitment/2/cancel
 
 <br>
 </br>
+
 # 모집글 댓글 작성
 ### POST /recruitment/{recruitmentId}/reply?content=&parent
 
@@ -736,6 +737,33 @@ http://localhost:8080/recruitment/2/cancel
 Ex)
 > /recruitment/1/reply?content=안녕하세요
 > /recruitment/1/reply?content=안녕하세요&parent=1
+
+**Response**
+```json
+{
+    "value" : 1
+}
+```
+
+# 모집글 댓글 수정
+### POST /recruitment/{recruitmentId}/reply/{replyId}
+
+**Request**
+```json
+{
+    "content" : "update content"
+}
+```
+
+**Response**
+```json
+{
+    "value" : 1
+}
+```
+
+# 모집글 댓글 삭제
+### DELETE /recruitment/{recruitmentId}/reply/{replyId}
 
 **Response**
 ```json
