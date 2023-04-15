@@ -350,6 +350,9 @@ Body
     "interests" : [
         "백엔드",
         "자바"
+    ],
+    "link" : [
+         "https://github.com"
     ]
 }
 ```
@@ -464,6 +467,17 @@ Body
             "replyCount" : 5
         }
     ]
+}
+```
+
+# 사용자 링크 추가
+### POST /user/link?uri=
+
+```json
+201 created
+Body
+{
+    "value" : 1
 }
 ```
 
