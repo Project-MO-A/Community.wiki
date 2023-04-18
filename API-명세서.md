@@ -765,7 +765,7 @@ Ex)
 ```
 
 # 모집글 댓글 수정
-### POST /recruitment/{recruitmentId}/reply/{replyId}
+### PUT /recruitment/{recruitmentId}/reply/{replyId}
 
 **Request**
 ```json
