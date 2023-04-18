@@ -541,53 +541,51 @@ Body
         ]
     },
     "repliesInfo": {
-        "info": {
-            "1": {
-                "id": 1,
+        "info": [
+            {
+                "replyId": 1,
+                "userId": 1,
                 "author": "nickname",
                 "content": "안녕하세요",
-                "createDate": "2023-04-11 16:07:17 PM",
-                "subReplies": {
-                    "2": {
-                        "id": 2,
+                "createDate": "2023-04-18 20:37:54 PM",
+                "subReplies": [
+                    {
+                        "replyId": 2,
+                        "userId": 1,
                         "author": "nickname",
                         "content": "안녕하세요",
-                        "createDate": "2023-04-11 16:07:19 PM",
-                        "subReplies": {}
-                    },
-                    "3": {
-                        "id": 2,
-                        "author": "nickname",
-                        "content": "안녕하세요",
-                        "createDate": "2023-04-11 16:07:19 PM",
-                        "subReplies": {
-                            "6": {
-                                "id": 6,
+                        "createDate": "2023-04-18 20:37:58 PM",
+                        "subReplies": [
+                            {
+                                "replyId": 3,
+                                "userId": 1,
                                 "author": "nickname",
                                 "content": "안녕하세요",
-                                "createDate": "2023-04-11 16:07:19 PM",
-                                "subReplies": {}
+                                "createDate": "2023-04-18 20:37:59 PM",
+                                "subReplies": []
                             }
-                        }
+                        ]
                     }
-                }
+                ]
             },
-            "4": {
-                "id": 4,
+            {
+                "replyId": 4,
+                "userId": 1,
                 "author": "nickname",
                 "content": "안녕하세요",
-                "createDate": "2023-04-11 16:07:23 PM",
-                "subReplies": {
-                    "5": {
-                        "id": 5,
+                "createDate": "2023-04-18 20:38:01 PM",
+                "subReplies": [
+                    {
+                        "replyId": 5,
+                        "userId": 1,
                         "author": "nickname",
                         "content": "안녕하세요",
-                        "createDate": "2023-04-11 16:07:25 PM",
-                        "subReplies": {}
+                        "createDate": "2023-04-18 20:38:04 PM",
+                        "subReplies": []
                     }
-                }
+                ]
             }
-        }
+        ]
     }
 }
 ```
@@ -851,22 +849,25 @@ Ex)
 공지글 아이디
 ```json
 {
-    "notices" : {
-        1 : {
-            "content" : "content",
-            "createdAt" : "23.03.31",
-            "members" : {
-                "ATTENDANCE" : [
+    "notices": [
+        {
+            "noticeId": 1,
+            "content": "content",
+            "createdAt": "23.04.18",
+            "members": {
+                "ATTENDANCE": [
                     "member1",
-                    "member2"
+                    "member4",
                 ],
-                "NONATTENDANCE" : [
+                "NONATTENDANCE": [
                     "member3"
                 ],
-                "NONE" : []
+                "NONE": [
+                    "member2"
+                ]
             }
         }
-    }
+    ]
 }
 ```
 
