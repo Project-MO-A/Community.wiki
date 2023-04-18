@@ -676,7 +676,7 @@ memberFields의 recruitMemberId는 새롭게 추가되는 신청 분야일 경�
 ```
 
 # 모집글 상태 변경
-### POST /recruitment/{recruitmentId}?statusCode=
+### POST /recruitment/{recruitmentId}?status=
 - **statusCode**: 모집글 상태 
 ```java
 enum RecruitStatus {
