@@ -514,7 +514,7 @@ Body
 }
 ```
 ## 사용자 기본 정보 변경
-### PATCH /user/info/info
+### PATCH /user/info/basic
 **Request**
 ```json
 {
