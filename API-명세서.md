@@ -495,11 +495,47 @@ Body
 ```json
 {
     "locationLatitude" : 23.3,
-    "locationLatitude" : 23.3,
-    "locationLatitude" : 23.3,
+    "locationLongitude" : 23.3,
+    "links" : [
+        "link1"
+    ],
+    "tags" : [
+        "tag1"
+    ],
+    "details" : "details"
+}
+```
+
+**Response**
+```json
+200 OK
+{
+    "value" : 1
 }
 ```
 ## 사용자 기본 정보 변경
+### PATCH /user/info/info
+**Request**
+```json
+{
+    "name" : "name",
+    "nickname" : "nickname",
+    "currentPassword" : "currentPassword",
+    "newPassword" : "newPassword"
+}
+```
+
+**Response**
+```json
+200 OK
+{
+    "value" : 1
+}
+```
+
+### 추가
+비밀번호 변경 시 token 다 지우고 새로 로그인 부탁드려요 JWT 자체에 강제 만료가 없어서 삭제하는 방향으로 해야 할 것 같아요
+
 ## 사용자 링크 추가
 ### POST /user/link?uri=
 
