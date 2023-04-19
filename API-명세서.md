@@ -643,6 +643,25 @@ Body
 }
 ```
 
+# 모집글 좋아요 신청
+### POST /recruitment/{recruitmentId}/concern
+
+**Response**
+```json
+{
+    "value" : 1
+}
+```
+
+# 모집글 좋아요 삭제
+### DELETE /recruitment/{recruitmentId}/concern
+
+**Response**
+```json
+{
+    "value" : 1
+}
+```
 # 모집글 수정
 ### PATCH /recruitment/{recruitmentId}
 
