@@ -8,10 +8,22 @@ Header
     "AuthorizationRefresh" : "refreshToken"
 }
 ```  
+# 링크
+- [메인 화면](#메인-홈화면)
+- [사용자](#사용자)
+- [모집글](#모집글)
+- [공지사항](#공지사항)
+- [참석 투표](#참석-투표)
+- [어드민](#🤵어드민)
+- [시간조율](#⏰-시간-조율)
+
 
 # 메인 홈화면
 
-**📌검색 파라미터**
+<details>
+<summary>📌검색 파라미터</summary>
+<div markdown="1">
+
 ```java
 page: 조회할 페이지 번호 (1부터 시작)   [ex) page=1]
 size: 한 번에 불러올 데이터 개수        [ex) size=5]
@@ -32,7 +44,12 @@ desc: 내림차순
 asc: 오름차순
 ```
 
+</div>
+</details>
+<br>
+
 ## 검색 조건에 맞는 하나의 글 검색
+
 ### GET /recruitment/search/one
 **Request**
 ```
@@ -279,7 +296,9 @@ Body
 }
 ```
 
-# 회원 가입
+# 사용자
+
+## 회원 가입
 ### POST /user/sign-up
 **Request**
 ```json
@@ -302,7 +321,7 @@ Body
 }
 ```
 
-# 로그인
+## 로그인
 ### POST /user/login
 **Request**
 ```json
@@ -321,7 +340,7 @@ Header
 }
 ```  
 
-# 회원 탈퇴
+## 회원 탈퇴
 ### DELETE /user/withdraw
 **Response**
 ```json
@@ -350,18 +369,18 @@ Header
 }
 ```
 
-# 비밀번호 변경
+## 비밀번호 변경
 ### POST /user/pw
 **Request**
 ```json
 {
     "email" : "user@email.com",
-    "currentPassword" : "currentPassword"
+    "currentPassword" : "currentPassword",
     "newPassword" : "newPassword"
 }
 ```
 
-# 유저 기본 정보
+## 유저 기본 정보
 ### GET /user/info/profile?userId=
 **Request Param**
 userId - type : Long, optional
@@ -390,7 +409,7 @@ Body
 }
 ```
 
-# 유저 작성 글
+## 유저 작성 글
 ### GET /user/info/writing
 **Response**
 ```json
@@ -434,7 +453,7 @@ Body
 }
 ```
 
-# 유저 활동 내역
+## 유저 활동 내역
 ### GET /user/info/activity
 **Response**
 ```json
@@ -459,7 +478,7 @@ Body
 }
 ```
 
-# 유저 관심 글
+## 유저 관심 글
 ### GET /user/info/concern
 **Response**
 ```json
@@ -503,7 +522,7 @@ Body
 }
 ```
 
-# 사용자 링크 추가
+## 사용자 링크 추가
 ### POST /user/link?uri=
 
 ```json
@@ -514,8 +533,8 @@ Body
 }
 ```
 
-&nbsp;
-# 모집글 보기
+# 모집글
+## 모집글 보기
 ```java
 enum Category {
     LANGUAGE("어학"),
@@ -623,7 +642,7 @@ Body
 }
 ```
 
-# 모집글 등록
+## 모집글 등록
 ### POST /recruitment
 **Request**
 ```json
@@ -658,7 +677,7 @@ Body
 }
 ```
 
-# 모집글 좋아요 신청
+## 모집글 좋아요 신청
 ### POST /recruitment/{recruitmentId}/concern
 
 **Response**
@@ -668,7 +687,7 @@ Body
 }
 ```
 
-# 모집글 좋아요 삭제
+## 모집글 좋아요 삭제
 ### DELETE /recruitment/{recruitmentId}/concern
 
 **Response**
@@ -677,7 +696,7 @@ Body
     "value" : 1
 }
 ```
-# 모집글 수정
+## 모집글 수정
 ### PATCH /recruitment/{recruitmentId}
 
 **Request**
@@ -725,7 +744,7 @@ memberFields의 recruitMemberId는 새롭게 추가되는 신청 분야일 경�
 }
 ```
 
-# 모집글 상태 변경
+## 모집글 상태 변경
 ### POST /recruitment/{recruitmentId}?status=
 - **statusCode**: 모집글 상태 
 ```java
@@ -748,7 +767,7 @@ URL
 }
 ```
 
-# 모집글 삭제
+## 모집글 삭제
 ### DELETE /recruitment/{recruitmentId}
 **Request**
 ```
@@ -762,7 +781,7 @@ http://localhost:8080/recruitment/2
 }
 ```
 
-# 모집글 참여 신청
+## 모집글 참여 신청
 ### POST /recruitment/{recruitmentId}/apply?position=
 **Request**
 ```
@@ -779,7 +798,7 @@ http://localhost:8080/recruitment/2/apply?position=
 <br>
 </br>
 
-# 모집글 취소 신청
+## 모집글 취소 신청
 ### POST/recruitment/{recruitmentId}/cancel
 **Request**
 ```
@@ -796,7 +815,7 @@ http://localhost:8080/recruitment/2/cancel
 <br>
 </br>
 
-# 모집글 댓글 작성
+## 모집글 댓글 작성
 ### POST /recruitment/{recruitmentId}/reply?content=&parent
 
 **Request Params**
@@ -814,7 +833,7 @@ Ex)
 }
 ```
 
-# 모집글 댓글 수정
+## 모집글 댓글 수정
 ### PUT /recruitment/{recruitmentId}/reply/{replyId}
 
 **Request**
@@ -831,7 +850,7 @@ Ex)
 }
 ```
 
-# 모집글 댓글 삭제
+## 모집글 댓글 삭제
 ### DELETE /recruitment/{recruitmentId}/reply/{replyId}
 
 **Response**
@@ -841,7 +860,9 @@ Ex)
 }
 ```
 
-# 공지글 작성
+# 공지사항
+
+## 공지글 작성
 ### POST /recruitment/{recruitmentId}/notice
 - **recruitmentId** : 모집글 ID
 
@@ -860,7 +881,7 @@ Ex)
 }
 ```
 
-# 공지글 수정
+## 공지글 수정
 ### Patch /recruitment/{recruitmentId}/notice/{noticeId}
 - **recruitmentId** : 모집글 ID
 - **noticeId** : 공지글 ID
@@ -880,7 +901,7 @@ Ex)
 }
 ```
 
-# 공지글 삭제
+## 공지글 삭제
 ### DELETE /recruitment/{recruitmentId}/notice
 - **recruitmentId** : 모집글 ID
 - **noticeId** : 공지글 ID
@@ -893,7 +914,7 @@ Ex)
 }
 ```
 
-# 공지글 전체 조회
+## 공지글 전체 조회
 ### GET /recruitment/{recruitmentId}/notice
 - **recruitmentId** : 모집글 ID
 
@@ -923,7 +944,8 @@ Ex)
 }
 ```
 
-# 참석 투표
+# 공지사항 참석 투표
+## 참석 투표
 ### POST /recruitment/{recruitmentId}/notice/{noticeId}/vote/{attendance}
 - **recruitmentId** : 모집글 ID
 - **noticeId** : 공지글 ID
@@ -937,7 +959,7 @@ Ex)
 }
 ```
 
-# 🤵 Admin
+# 🤵어드민
 ## 신청 멤버 조회
 ### GET /recruitment/{recruitmentId}/apply/members?statusCode=
 - **recruitmentId** : 모집글 ID
@@ -1074,7 +1096,7 @@ Body
 ```
 <br>
 
-# ⏰ 시간 조율 관련
+# ⏰ 시간 조율
 
 ## 모든 멤버의 참여 가능 시간 조회
 ### GET /recruitment/{recruitmentId}/time/all
@@ -1087,61 +1109,19 @@ URI
 
 **Response**
 ```json
-200 OK
 [
     {
-        "nickname": "nickname",
-        "possibleTimeData": [
-            {
-                "day": "MONDAY",
-                "startTime": "09:00",
-                "endTime": "14:00"
-            },
-            {
-                "day": "MONDAY",
-                "startTime": "20:00",
-                "endTime": "23:00"
-            },
-            {
-                "day": "FRIDAY",
-                "startTime": "10:30",
-                "endTime": "14:00"
-            },
-            {
-                "day": "SUNDAY",
-                "startTime": "10:30",
-                "endTime": "23:00"
-            }
+        "nickname" : "nickname1",
+        "possibleTimeData" :[
+            "2023-04-19T18:00:00",
+            "2023-04-19T18:30:00"
         ]
     },
     {
-        "nickname": "nickname2",
-        "possibleTimeData": [
-            {
-                "day": "MONDAY",
-                "startTime": "13:00",
-                "endTime": "19:00"
-            },
-            {
-                "day": "SUNDAY",
-                "startTime": "14:00",
-                "endTime": "20:00"
-            }
-        ]
-    },
-    {
-        "nickname": "nickname3",
-        "possibleTimeData": [
-            {
-                "day": "MONDAY",
-                "startTime": "10:00",
-                "endTime": "23:00"
-            },
-            {
-                "day": "SUNDAY",
-                "startTime": "18:00",
-                "endTime": "22:00"
-            }
+        "nickname" : "nickname2",
+        "possibleTimeData" :[
+            "2023-04-19T18:00:00",
+            "2023-04-19T18:30:00"
         ]
     }
 ]
@@ -1161,28 +1141,21 @@ URI
 **Response**
 ```json
 200 OK
-{
-    "nickname": null,
-    "possibleTimeData": [
-        {
-            "day": "MONDAY",
-            "startTime": "13:00",
-            "endTime": "19:00"
-        },
-        {
-            "day": "SUNDAY",
-            "startTime": "14:00",
-            "endTime": "20:00"
-        }
-    ]
-}
+[
+    "2023-04-19T18:00:00",
+    "2023-04-19T18:30:00"
+]
 ```
 <br>
+
 
 ## 시간 조정
 ### PUT /recruitment/{recruitmentId}/time
 **Request**
 - ex) 1번 모집글에서 로그인 사용자의 참여 가능 시간 수정
+
+- possibleTimeDateList.size >= 2 必
+
 ```url
 URI
 /recruitment/1/time
@@ -1192,27 +1165,9 @@ URI
 Body
 {
     "possibleTimeDataList": [
-        {
-            "day": "MONDAY",
-            "startTime": "13:00",
-            "endTime": "19:00"
-        },
-        {
-            "day": "TUESDAY",
-            "startTime": "14:00",
-            "endTime": "20:00"
-        },
-        {
-            "day": "FRIDAY",
-            "startTime": "14:00",
-            "endTime": "20:00"
-        },
-        {
-            "day": "SUNDAY",
-            "startTime": "14:00",
-            "endTime": "20:00"
-        }
-    ]
+        "2023-04-19T18:00:00",
+        "2023-04-19T18:30:00"
+    ]   
 }
 ```
 
@@ -1220,30 +1175,9 @@ Body
 - 변경된 시간 응답 (수정후 개인 참여 가능 시간 조회 url로 redirection)
 ```json
 200 OK
-{
-    "nickname": null,
-    "possibleTimeData": [
-        {
-            "day": "MONDAY",
-            "startTime": "13:00",
-            "endTime": "19:00"
-        },
-        {
-            "day": "TUESDAY",
-            "startTime": "14:00",
-            "endTime": "20:00"
-        },
-        {
-            "day": "FRIDAY",
-            "startTime": "14:00",
-            "endTime": "20:00"
-        },
-        {
-            "day": "SUNDAY",
-            "startTime": "14:00",
-            "endTime": "20:00"
-        }
-    ]
-}
+[
+    "2023-04-19T18:00:00",
+    "2023-04-19T18:30:00"
+]
 ```
 <br>
