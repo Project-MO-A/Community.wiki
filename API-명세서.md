@@ -327,6 +327,24 @@ Header
 ```json
 200 OK
 ```
+# 유저 정보 수정
+### PUT /user/info
+
+**Request**
+```json
+{
+    "email" : "user@email.com",
+    "name" : "user",
+    "nickname" : "nickname",
+    "locationLatitude" : 23.43,
+    "locationLongitude" : 34.54,
+    "details" : "user details",
+    "interests" : [
+        "content1",
+        "content2"
+    ]
+}
+```
 
 # 유저 기본 정보
 ### GET /user/info/profile?userId=
@@ -711,10 +729,10 @@ http://localhost:8080/recruitment/2
 ```
 
 # 모집글 참여 신청
-### POST/recruitment/{recruitmentId}/apply
+### POST /recruitment/{recruitmentId}/apply?position=
 **Request**
 ```
-http://localhost:8080/recruitment/2/apply
+http://localhost:8080/recruitment/2/apply?position=
 ```
 **Response**
 ```json
@@ -872,7 +890,7 @@ Ex)
 ```
 
 # 참석 투표
-### DELETE /recruitment/{recruitmentId}/notice/{noticeId}/vote/{attendance}
+### POST /recruitment/{recruitmentId}/notice/{noticeId}/vote/{attendance}
 - **recruitmentId** : 모집글 ID
 - **noticeId** : 공지글 ID
 - **attendance** : 참석 여부 ("ATTENDANCE", "NONATTENDANCE", "NONE")
