@@ -346,39 +346,6 @@ Header
 ```json
 200 OK
 ```
-# 유저 정보 수정
-### PUT /user/info
-
-**Request**
-```json
-{
-    "email" : "user@email.com",
-    "name" : "user",
-    "nickname" : "nickname",
-    "locationLatitude" : 23.43,
-    "locationLongitude" : 34.54,
-    "details" : "user details",
-    "interests" : [
-        "content1",
-        "content2"
-    ],
-    "links" : [
-        "link1",
-        "link2"
-    ]
-}
-```
-
-## 비밀번호 변경
-### POST /user/pw
-**Request**
-```json
-{
-    "email" : "user@email.com",
-    "currentPassword" : "currentPassword",
-    "newPassword" : "newPassword"
-}
-```
 
 ## 유저 기본 정보
 ### GET /user/info/profile?userId=
@@ -522,6 +489,17 @@ Body
 }
 ```
 
+## 사용자 프로필 변경
+### PATCH /user/info/profile
+**Request**
+```json
+{
+    "locationLatitude" : 23.3,
+    "locationLatitude" : 23.3,
+    "locationLatitude" : 23.3,
+}
+```
+## 사용자 기본 정보 변경
 ## 사용자 링크 추가
 ### POST /user/link?uri=
 
