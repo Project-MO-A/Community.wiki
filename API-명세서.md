@@ -342,6 +342,10 @@ Header
     "interests" : [
         "content1",
         "content2"
+    ],
+    "links" : [
+        "link1",
+        "link2"
     ]
 }
 ```
