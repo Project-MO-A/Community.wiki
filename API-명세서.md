@@ -346,6 +346,17 @@ Header
 }
 ```
 
+# 비밀번호 변경
+### POST /user/pw
+**Request**
+```json
+{
+    "email" : "user@email.com",
+    "currentPassword" : "currentPassword"
+    "newPassword" : "newPassword"
+}
+```
+
 # 유저 기본 정보
 ### GET /user/info/profile?userId=
 **Request Param**
