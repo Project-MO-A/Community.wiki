@@ -765,8 +765,8 @@ memberFields의 recruitMemberId는 새롭게 추가되는 신청 분야일 경�
 ```java
 enum RecruitStatus {
     RECRUITING(1, "모집중"),
-    CONCURRENT(2, "진행중"),
-    FINISH(3, "종료");
+    CONCURRENT(2, "모집 완료"),
+    FINISH(3, "프로젝트 완료");
 }
 ```
 **Request**
