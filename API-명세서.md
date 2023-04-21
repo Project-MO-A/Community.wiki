@@ -735,7 +735,8 @@ Body
             "total": 3
         }
     ],
-    "categories": [
+    "categoryName": "PROGRAMMING",
+    "tags": [
         "프로젝트",
         "node.js",
         "MySQL",
