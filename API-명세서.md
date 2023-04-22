@@ -338,6 +338,11 @@ Header
     "Authorization" : "accessToken"
     "AuthorizationRefresh" : "refreshToken"
 }
+Body
+{
+    "userId": null,
+    "userName": "강이름"
+}
 ```  
 
 ## 회원 탈퇴
