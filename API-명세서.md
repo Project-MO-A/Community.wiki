@@ -356,6 +356,7 @@ userId - type : Long, optional
 200 OK
 Body
 {
+    "userId" : 1
     "email" : "userId@email.com",
     "name" : "username",
     "nickname" : "nickname"
@@ -372,7 +373,8 @@ Body
     ],
     "link" : [
          "https://github.com"
-    ]
+    ],
+    "image" : "image" //Base64로 인코딩 된 문자열 값입니다
 }
 ```
 
@@ -430,6 +432,7 @@ Body
     "approvedProjects" : {
         "CONCURRENT" : [
             {
+                "recruitmentId" : "1",
                 "title" : "title1"
             }
         ],
@@ -437,6 +440,7 @@ Body
     },
     "etcProjects" : [
         {
+            "recruitmentId" : "2",
             "title" : "title2",
             "field" : "백엔드"
             "status" : "대기중"
@@ -493,6 +497,7 @@ Body
 ### PATCH /user/info/profile
 **Request**
 ```json
+객체 name : request
 {
     "locationLatitude" : 23.3,
     "locationLongitude" : 23.3,
@@ -504,7 +509,13 @@ Body
     ],
     "details" : "details"
 }
+
+객체 name : image
+{
+    "image" : "image"
+}
 ```
+한번 확인 부탁드려요 -> [React file, json data 보내기](https://developer0809.tistory.com/135)
 
 **Response**
 ```json
