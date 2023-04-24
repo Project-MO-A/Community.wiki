@@ -989,7 +989,14 @@ Ex)
     "value" : 1
 }
 ```
+## 참석 투표 종료
+### POST /recruitment/{recruitmentId}/notice/{noticeId}/vote
 
+**Response**
+```json
+{
+    "value" : "서울역"
+}```
 # 🤵어드민
 ## 신청 멤버 조회
 ### GET /recruitment/{recruitmentId}/apply/members?statusCode=
