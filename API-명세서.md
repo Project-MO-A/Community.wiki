@@ -1205,7 +1205,7 @@ Body
 **Response**
 - 변경된 시간 응답 (수정후 개인 참여 가능 시간 조회 url로 redirection)
 ```json
-200 OK
+302 REDIRECTION
 [
     "2023-04-19T18:00:00",
     "2023-04-19T18:30:00"
