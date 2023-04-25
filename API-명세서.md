@@ -997,7 +997,11 @@ Ex)
 ```json
 {
     "value" : "서울역"
-}```
+}
+```
+
+<br>
+
 # 🤵어드민
 ## 신청 멤버 조회
 ### GET /recruitment/{recruitmentId}/apply/members?statusCode=
@@ -1134,6 +1138,36 @@ Body
 }
 ```
 <br>
+
+## 멤버의 참여/불참 상태 수정
+### PUT /recruitment/{recruitmentId}/attend/{attendMemberId}?attendName=
+
+멤버 참여 상태
+
+```java
+public enum Attendance {
+    ATTENDANCE,             - 참여
+    NONATTENDANCE,          - 불참
+    NONE;                   - NONE
+}
+```
+
+**Request**
+- ex) 1번 모집글의 attendMemberId가 2인 멤버 불참으로 변경
+```url
+URI
+/recruitment/1/attend/2?attendName=NONATTENDANCE
+```
+
+**Response**
+```json
+200 OK
+{
+    NONATTENDANCE
+}
+```
+<br>
+
 
 # ⏰ 시간 조율
 
