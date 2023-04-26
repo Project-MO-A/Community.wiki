@@ -960,6 +960,7 @@ Ex)
             "createdAt": "23.04.18",
             "checkVote": "true",
             "finishVote": "false",
+            "recommendLocation": "recommendLocation",
             "members": {
                 "ATTENDANCE": [
                     "member1",
