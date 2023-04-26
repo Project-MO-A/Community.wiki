@@ -502,7 +502,6 @@ Body
 ### PATCH /user/info/profile
 **Request**
 ```json
-객체 name : request
 {
     "locationLatitude" : 23.3,
     "locationLongitude" : 23.3,
@@ -514,13 +513,7 @@ Body
     ],
     "details" : "details"
 }
-
-객체 name : image
-{
-    "image" : "image"
-}
 ```
-한번 확인 부탁드려요 -> [React file, json data 보내기](https://developer0809.tistory.com/135)
 
 **Response**
 ```json
@@ -533,13 +526,19 @@ Body
 ### PATCH /user/info/basic
 **Request**
 ```json
+객체 name : request
 {
     "name" : "name",
     "nickname" : "nickname",
     "currentPassword" : "currentPassword",
     "newPassword" : "newPassword"
 }
+객체 name : image
+{
+    "image" : "image"
+}
 ```
+한번 확인 부탁드려요 -> [React file, json data 보내기](https://developer0809.tistory.com/135)
 
 **Response**
 ```json
