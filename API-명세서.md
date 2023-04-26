@@ -958,6 +958,8 @@ Ex)
             "noticeId": 1,
             "content": "content",
             "createdAt": "23.04.18",
+            "checkVote": "true",
+            "finishVote": "false",
             "members": {
                 "ATTENDANCE": [
                     "member1",
